@@ -150,6 +150,7 @@ The backend tests use a temporary SQLite database. The Stockfish-dependent tests
 
 - **Backend:** `render.yaml` defines a Docker web service (`backend/Dockerfile`, which installs Stockfish). Set `DATABASE_URL` to your Neon connection string in the Render dashboard.
 - **Frontend:** `.github/workflows/pages.yml` builds the static export on pushes to `main` that touch `frontend/`, and publishes `frontend/out` to GitHub Pages. Set the repository variable `NEXT_PUBLIC_API_URL` to the Render URL.
+- **Keep-awake:** Render's free tier sleeps after 15 idle minutes. An external [cron-job.org](https://cron-job.org) job sends a GET request to `<Render URL>/health` every 10 minutes to prevent that. Running nonstop uses up to 744 of the 750 free hours a month, so keep only one free web service in the workspace. The pings keep an awake server awake but don't reliably wake a sleeping one: if the job's history shows repeated 503s, open `/health` once in a browser.
 - **Migrations:** Alembic runs at startup. After a model change, run `alembic revision --autogenerate -m "…"` from `backend/` and review the file it creates.
 
 ## Credits
